@@ -805,8 +805,9 @@ dialog form {
 .your-video h3 + ol {
   margin-top: -0.4rem;
 }
+.your-video p + h3,
 .your-video .row {
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
 }
 @media (max-width: 62rem) {
   .line {

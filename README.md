@@ -61,7 +61,7 @@ On Windows, the first line is `python -m venv .venv` and the second is `.venv\Sc
 python draw_on_video.py V2_demo_website_code/data/forehand/clip.mp4
 ```
 
-You should see three swings, at about 1.1, 1.1 and 0.8 m/s, and then the tips. The first run also downloads the three models (about 80 MB).
+You should see three swings, at about 1.1, 1.1 and 0.8 m/s, and then the tips. The online demo shows six swings for this video, because it was measured for the full 19 seconds and not just the first 10. The first run also downloads the three models (about 80 MB).
 
 **5. Use your own video.** Change `my_swing.mp4` to where your video is. Add `left` at the end for a left-handed player.
 

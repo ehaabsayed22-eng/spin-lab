@@ -87,10 +87,10 @@ It measures the first 10 seconds, which takes about a minute on a laptop.
 
 ## How it works
 
-1. Three ready-made models look at every frame. Two YOLO11 models find the body and the ball, and MobileSAM outlines the objects near the hand.
-2. The code throws away every outline with the wrong size, place or colour. The best one left is the racket.
-3. A racket blade is about 15.5 cm long, so it works as a ruler that turns pixels into metres.
-4. The physics turns the swing into ball speed and spin, then follows the ball until it lands.
+1. Three ready-made models look at every frame. Two YOLO11 models find the body and the ball, and MobileSAM outlines the objects near the hand. (`video_analysis.py`)
+2. The code throws away every outline with the wrong size, place or colour. The best one left is the racket. (`video_analysis.py`)
+3. A racket blade is about 15.5 cm long, so it works as a ruler that turns pixels into metres. (`video_analysis.py`)
+4. The physics turns the swing into ball speed and spin, then follows the ball until it lands. (`simulation.py`)
 
 ## Limits
 

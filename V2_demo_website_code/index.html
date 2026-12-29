@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spin Lab: table tennis swing analysis</title>
+    <link rel="icon" href="pictures/logo.svg" />
+    <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles/main.css" />
+    <script type="importmap">
+      {
+        "imports": { "three": "./three_js/three.module.js", "three/addons/": "./three_js/addons/" }
+      }
+    </script>
+    <script type="module" src="scripts/home_page.js"></script>
+    <meta
+      name="description"
+      content="See how a table tennis swing makes the ball spin: a 3D simulator, real swings measured from video, and the physics behind them."
+    />
+    <meta property="og:title" content="Spin Lab" />
+    <meta property="og:description" content="See how a table tennis swing makes the ball spin." />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://spin-lab-table-tennis.pages.dev/pictures/share.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
+  </head>
+  <body>
+    <section class="hero" id="top">
+      <canvas
+        id="opening"
+        role="img"
+        aria-label="Animated scene: a table tennis racket brushes a wet orange ball, and the spin throws bright drops of water outwards"
+      ></canvas>
+      <div class="title">
+        <img src="pictures/logo.svg" alt="" />
+        <h1>Spin Lab</h1>
+        <p>See how your table tennis swing makes the ball spin.</p>
+        <div class="buttons">
+          <a class="button" href="#spin">Try the demo</a>
+          <a class="button dark" href="#how">How it works</a>
+          <a class="button dark" href="https://github.com/ehaabsayed22-eng/spin-lab">Code on GitHub</a>
+        </div>
+      </div>
+      <button class="corner" id="skip">Skip</button>
+    </section>
+
+    <main id="main">
+      <section id="spin" class="wide">
+        <div class="head middle">
+          <h2>Spin bends the ball</h2>
+          <p>Same speed and angle. Only the spin changes.</p>
+        </div>
+        <div class="frame demo rise">
+          <div class="scene">
+            <canvas
+              id="flight"
+              aria-label="3D table showing the path of the ball. Drag to turn the view."
+            ></canvas>
+            <button class="round" id="refocus" aria-label="Refocus the view" title="Refocus">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"
+                />
+                <circle cx="12" cy="12" r="2.5" />
+              </svg>
+            </button>
+            <p class="key">
+              <i></i><span id="key-name"></span
+              ><span class="other"><i class="plain"></i>No spin</span>
+            </p>
+            <p class="hint">Drag to turn the table</p>
+          </div>
+          <div class="rail">
+            <div class="say" aria-live="polite">
+              <h3 id="flight-title"></h3>
+              <p id="flight-note"></p>
+            </div>
+            <dl class="figures">
+              <div>
+                <dt>Landing spot</dt>
+                <dd id="landing"></dd>
+                <dd class="note">How far along the 2.74 m table the ball first bounces.</dd>
+              </div>
+              <div>
+                <dt>Height over the net</dt>
+                <dd id="clearance"></dd>
+                <dd class="note">The gap between the ball and the net.</dd>
+              </div>
+              <div>
+                <dt>Speed after the bounce</dt>
+                <dd id="kick"></dd>
+                <dd class="note">How fast it comes at the other player.</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="dock">
+            <div class="choices" role="group" aria-label="Quick spin choices">
+              <button data-spin="-30">Backspin</button><button data-spin="0">No spin</button
+              ><button data-spin="50">Topspin</button>
+            </div>
+            <label for="spin-slider">Spin</label>
+            <input
+              id="spin-slider"
+              type="range"
+              min="-60"
+              max="80"
+              step="5"
+              value="50"
+              aria-describedby="spin-help"
+            />
+            <output id="spin-value" for="spin-slider"></output>
+            <p class="note" id="spin-help">How many times the ball turns every second.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools" class="wide">
+        <div class="head middle">
+          <h2>Four ways to understand a swing</h2>
+          <p>Each one answers a different question.</p>
+        </div>
+        <div class="frame tools">
+          <a id="simulator" class="rise" href="simulator.html">
+            <div class="art">
+              <canvas
+                id="shots"
+                role="img"
+                aria-label="Paths of a loop, drive, smash and chop over a 3D table"
+              ></canvas>
+              <ul class="shots">
+                <li>Loop</li>
+                <li>Drive</li>
+                <li>Smash</li>
+                <li>Chop</li>
+              </ul>
+            </div>
+            <h3>
+              Simulator.
+              <span
+                >What happens if I swing like this? Change the racket angle, speed and wrist, then
+                watch the hit in 3D.</span
+              >
+            </h3>
+            <i class="go" aria-hidden="true"
+              ><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></i>
+          </a>
+          <a id="analyzer" class="rise" href="analyzer.html">
+            <div class="art">
+              <canvas
+                id="sample"
+                width="1280"
+                height="720"
+                role="img"
+                aria-label="A frame of the sample clip with the arm, racket and ball marked"
+              ></canvas>
+            </div>
+            <h3>
+              Video analyzer.
+              <span
+                >What did I do in this video? See real swings measured frame by frame, with a tip
+                for the next one.</span
+              >
+            </h3>
+            <i class="go" aria-hidden="true"
+              ><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></i>
+          </a>
+          <a id="compare" class="rise" href="compare.html">
+            <div class="art pair">
+              <figure>
+                <img
+                  src="pictures/compare-a.jpg"
+                  alt="First swing at contact, with the racket's path in orange"
+                />
+                <figcaption>Swing 1 <b>1.2 m/s</b></figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="pictures/compare-b.jpg"
+                  alt="Third swing at contact, with the racket's path in blue"
+                />
+                <figcaption>Swing 3 <b>0.8 m/s</b></figcaption>
+              </figure>
+            </div>
+            <h3>
+              Compare.
+              <span
+                >What changed between two swings? Line them up at contact and read the
+                difference.</span
+              >
+            </h3>
+            <i class="go" aria-hidden="true"
+              ><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></i>
+          </a>
+          <a id="physics" class="rise" href="physics.html">
+            <div class="art">
+              <canvas
+                id="landscape"
+                role="img"
+                aria-label="A 3D landscape where higher ground means more topspin"
+              ></canvas>
+              <p class="scale"><span>Backspin</span><i></i><span>Topspin</span></p>
+            </div>
+            <h3>
+              Physics model.
+              <span
+                >Why does a swing make spin? Explore a landscape where every point is one possible
+                shot.</span
+              >
+            </h3>
+            <i class="go" aria-hidden="true"
+              ><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></i>
+          </a>
+        </div>
+      </section>
+
+      <section id="how" class="wide">
+        <div class="head">
+          <h2>From a phone video to real numbers</h2>
+          <p>Scroll to add one step at a time.</p>
+        </div>
+        <div class="walk">
+          <div class="story">
+            <div class="player frame">
+              <canvas
+                id="swing"
+                width="1280"
+                height="720"
+                role="img"
+                aria-label="A player hitting a ball, with the arm, racket and ball marked step by step"
+              ></canvas>
+              <div class="controls">
+                <button class="round" id="play" aria-label="Pause">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path /></svg>
+                </button>
+                <div class="track">
+                  <svg
+                    id="speed-line"
+                    viewBox="0 0 400 48"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path class="all" />
+                    <path class="done" />
+                  </svg>
+                  <input
+                    id="seek"
+                    type="range"
+                    min="0"
+                    max="40"
+                    value="0"
+                    aria-label="Move through the clip"
+                  />
+                </div>
+                <button class="speed" id="rate" aria-label="Playback speed">0.5×</button>
+              </div>
+              <dl class="figures">
+                <div>
+                  <dt>Racket speed</dt>
+                  <dd id="now-speed"></dd>
+                  <dd class="note">
+                    How fast the racket moves. The curve above shows it over time.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Racket angle</dt>
+                  <dd id="now-angle"></dd>
+                  <dd class="note">Closed leans forwards. Open leans back.</dd>
+                </div>
+                <div>
+                  <dt>Moment</dt>
+                  <dd id="now-moment"></dd>
+                  <dd class="note">Where this frame is in the swing.</dd>
+                </div>
+              </dl>
+            </div>
+            <ol class="steps">
+              <li>
+                <h3>Film a swing</h3>
+                <p>
+                  Stand the phone beside the table and record from the side. Slow motion works best,
+                  because the racket moves a long way between normal video frames.
+                </p>
+              </li>
+              <li>
+                <h3>Find the arm</h3>
+                <p>
+                  Spin Lab finds the shoulder, elbow and wrist in every frame and joins them with a
+                  line.
+                </p>
+              </li>
+              <li>
+                <h3>Follow the racket and ball</h3>
+                <p>
+                  It outlines the racket and circles the ball. The shape of the outline shows how
+                  far the racket is tilted.
+                </p>
+              </li>
+              <li>
+                <h3>Turn movement into numbers</h3>
+                <p>
+                  A racket is a known size, so it works as a ruler. That gives the speed and angle
+                  in every frame.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <p class="note credit">
+          These are real measurements from the sample clip. The speed reads low because the player
+          hits towards the camera. Clip from Mixkit.
+        </p>
+      </section>
+
+      <section id="words" class="wide">
+        <div class="head middle">
+          <h2>Learn the language of spin</h2>
+          <p>Eight words you will see next to every number. Tap or point at one to play it.</p>
+        </div>
+        <dl class="frame words rise">
+          <div tabindex="0">
+            <canvas id="word-topspin" aria-hidden="true"></canvas>
+            <dt>Topspin</dt>
+            <dd>
+              The top of the ball turns forwards. It dips down, then jumps ahead when it bounces.
+            </dd>
+          </div>
+          <div tabindex="0">
+            <canvas id="word-backspin" aria-hidden="true"></canvas>
+            <dt>Backspin</dt>
+            <dd>
+              The top of the ball turns backwards. It floats further, then slows down when it
+              bounces.
+            </dd>
+          </div>
+          <div tabindex="0">
+            <canvas id="word-angle" aria-hidden="true"></canvas>
+            <dt>Racket angle</dt>
+            <dd>
+              How far the racket is tilted. Leaning forwards is called closed. Leaning back is
+              called open.
+            </dd>
+          </div>
+          <div tabindex="0">
+            <canvas id="word-contact" aria-hidden="true"></canvas>
+            <dt>Contact</dt>
+            <dd>
+              The moment the ball touches the racket. It lasts about one thousandth of a second.
+            </dd>
+          </div>
+          <div tabindex="0">
+            <canvas id="word-friction" aria-hidden="true"></canvas>
+            <dt>Friction</dt>
+            <dd>How well the rubber grips the ball. More grip can turn the ball faster.</dd>
+          </div>
+          <div tabindex="0">
+            <canvas id="word-torque" aria-hidden="true"></canvas>
+            <dt>Torque</dt>
+            <dd>How hard your wrist twists the racket.</dd>
+          </div>
+          <div tabindex="0">
+            <canvas id="word-power" aria-hidden="true"></canvas>
+            <dt>Power</dt>
+            <dd>How quickly your wrist adds energy to the racket as it turns.</dd>
+          </div>
+          <div tabindex="0">
+            <canvas id="word-turns" aria-hidden="true"></canvas>
+            <dt>Rev/s</dt>
+            <dd>Revolutions per second. How many full turns the ball makes in one second.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="questions" class="wide split">
+        <div class="head">
+          <h2>Good to know</h2>
+          <p>Before you film your swing.</p>
+        </div>
+        <div>
+          <details name="questions">
+            <summary>How should I film my swing?</summary>
+            <p>
+              Put the phone at the side of the table, level with the racket. Use slow motion at 120
+              or 240 frames per second, in bright light, with the whole arm in view.
+            </p>
+          </details>
+          <details name="questions">
+            <summary>Does it work with any video?</summary>
+            <p>
+              It needs one player with the racket and ball clearly visible. A normal video at 30
+              frames per second still works, but it only gives rough numbers.
+            </p>
+          </details>
+          <details name="questions">
+            <summary>Are the numbers exact?</summary>
+            <p>
+              No. One camera cannot see movement towards it or away from it, and fast swings blur.
+              Spin, torque and power from a video are estimates. When a clip is not clear enough,
+              Spin Lab says so.
+            </p>
+          </details>
+          <details name="questions">
+            <summary>Can I use this for real decisions?</summary>
+            <p>
+              No. Spin Lab is for education only, so please don’t use it for anything else. The
+              numbers are estimates and can be wrong. Use them to explore how spin works, and don’t
+              rely on them for coaching, matches, buying equipment or anything to do with an injury.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

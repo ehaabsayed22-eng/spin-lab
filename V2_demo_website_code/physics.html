@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Physics model, Spin Lab</title>
+    <link rel="icon" href="pictures/logo.svg" />
+    <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/tool_pages.css" />
+    <script type="importmap">
+      {
+        "imports": { "three": "./three_js/three.module.js", "three/addons/": "./three_js/addons/" }
+      }
+    </script>
+    <script type="module" src="scripts/physics_page.js"></script>
+    <meta
+      name="description"
+      content="See how a table tennis swing makes the ball spin: a 3D simulator, real swings measured from video, and the physics behind them."
+    />
+    <meta property="og:title" content="Spin Lab" />
+    <meta property="og:description" content="See how a table tennis swing makes the ball spin." />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://spin-lab-table-tennis.pages.dev/pictures/share.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
+  </head>
+  <body>
+    <main class="map" id="main">
+      <canvas
+        id="land"
+        aria-label="A 3D landscape of shots. Drag to turn, scroll to zoom, click a point to see that shot."
+      ></canvas>
+      <div id="labels" aria-hidden="true"></div>
+      <p id="tip" class="float" hidden></p>
+
+      <div class="side">
+        <div class="intro">
+          <h1>Physics model</h1>
+          <p>
+            Every point on this land is one possible swing. Tap or click anywhere to meet that shot.
+          </p>
+        </div>
+        <div class="float box">
+          <h2>What the height shows</h2>
+          <div class="list" id="maps" role="group" aria-label="Map"></div>
+        </div>
+        <div class="float box">
+          <h2>Fly to a shot</h2>
+          <div class="chips" id="fly" role="group" aria-label="Shots"></div>
+          <p class="note">
+            The land is drawn with that shot’s other settings, such as its hand speed.
+          </p>
+        </div>
+      </div>
+
+      <section class="float box card" aria-live="polite">
+        <h2 id="card-title"></h2>
+        <p class="note" id="card-text"></p>
+        <dl id="card-facts"></dl>
+        <a class="button" id="card-link">Play this shot</a>
+      </section>
+
+      <div class="float legend"><span id="low"></span><i></i><span id="high"></span></div>
+      <div class="float turn">
+        <button class="chip" id="spin" aria-pressed="true">Slow turn</button
+        ><button class="chip" id="refocus">Refocus</button>
+      </div>
+    </main>
+
+    <section class="wide why" id="why" aria-labelledby="why-title">
+      <div class="head middle">
+        <h2 id="why-title">Why a swing makes spin</h2>
+        <p>Four things happen, all in about a thousandth of a second plus one short flight.</p>
+      </div>
+      <ol class="frame four">
+        <li>
+          <canvas id="why-push"></canvas>
+          <h3>1. The racket pushes</h3>
+          <p>
+            The rubber squeezes the ball and sends it straight out from the racket’s face. A faster
+            racket pushes harder.
+          </p>
+        </li>
+        <li>
+          <canvas id="why-grip"></canvas>
+          <h3>2. The rubber grips</h3>
+          <p>
+            If the racket also moves sideways, the rubber drags the ball’s surface along. It can
+            only drag as hard as its grip allows.
+          </p>
+        </li>
+        <li>
+          <canvas id="why-spin"></canvas>
+          <h3>3. The ball turns</h3>
+          <p>
+            That drag acts on the edge of the ball, so the ball spins. A ball is light and hollow,
+            so it speeds up at once.
+          </p>
+        </li>
+        <li>
+          <canvas id="why-air"></canvas>
+          <h3>4. The air bends the path</h3>
+          <p>
+            A spinning ball drags air round with it. Topspin gets pushed down, so you can hit hard
+            and still land on the table.
+          </p>
+        </li>
+      </ol>
+      <div class="frame sums">
+        <h3>The rules behind the land</h3>
+        <dl>
+          <div>
+            <dt>Push</dt>
+            <dd class="sum">(1 + bounce) × ball weight × closing speed</dd>
+            <dd class="note">Bouncier rubber and a faster meeting give a bigger push.</dd>
+          </div>
+          <div>
+            <dt>Drag from the rubber</dt>
+            <dd class="sum">never more than grip × push</dd>
+            <dd class="note">This is why spin needs a firm hit as well as a brush.</dd>
+          </div>
+          <div>
+            <dt>Spin</dt>
+            <dd class="sum">drag × ball radius ÷ how hard the ball is to turn</dd>
+            <dd class="note">
+              A hollow ball counts as two thirds of its weight times its radius squared.
+            </dd>
+          </div>
+          <div>
+            <dt>Wrist power</dt>
+            <dd class="sum">twist × turning speed</dd>
+            <dd class="note">
+              The same twist gives more power once the racket is already turning.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </body>
+</html>

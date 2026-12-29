@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video analyzer, Spin Lab</title>
+    <link rel="icon" href="pictures/logo.svg" />
+    <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/tool_pages.css" />
+    <script type="module" src="scripts/analyzer_page.js"></script>
+    <meta
+      name="description"
+      content="See how a table tennis swing makes the ball spin: a 3D simulator, real swings measured from video, and the physics behind them."
+    />
+    <meta property="og:title" content="Spin Lab" />
+    <meta property="og:description" content="See how a table tennis swing makes the ball spin." />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://spin-lab-table-tennis.pages.dev/pictures/share.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
+  </head>
+  <body>
+    <main class="tool" id="main">
+      <div class="top">
+        <div>
+          <h1>Video analyzer</h1>
+          <p>
+            Two real videos, measured frame by frame. To measure your own, press Analyze your video.
+          </p>
+        </div>
+        <div class="row">
+          <label class="pick"
+            ><span>Showing</span
+            ><select id="which"></select
+          ></label>
+          <button class="button" id="new">Analyze your video</button>
+        </div>
+      </div>
+
+      <dialog id="your-video" aria-labelledby="your-video-title">
+        <form method="dialog">
+          <button class="round" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </form>
+        <h2 id="your-video-title">Analyze your video</h2>
+        <div class="your-video">
+          <h3>Why you can’t upload one here</h3>
+          <p>
+            Every frame has to go through three models that find the arm, the racket and the ball.
+            They run in Python and need about 3 GB of memory. This is a free website that only sends
+            pages to your browser, so it has nowhere to run them.
+          </p>
+          <h3>How to measure your own video</h3>
+          <ol>
+            <li>Download the code and unzip it.</li>
+            <li>Follow the install steps on GitHub. You need Python 3.11 or newer.</li>
+            <li>
+              Run <code>draw_on_video.py</code> in Spyder or any Python editor. It asks where your video
+              is and which hand you play with.
+            </li>
+            <li>
+              Open the new <code>results</code> folder. It has your video with the arm, racket and ball
+              marked, and a spreadsheet of every measurement. The tips are printed on the screen.
+            </li>
+          </ol>
+          <div class="row">
+            <a
+              class="button"
+              href="https://github.com/ehaabsayed22-eng/spin-lab/archive/refs/heads/main.zip"
+              >Download the code</a
+            >
+            <a
+              class="button dark"
+              href="https://github.com/ehaabsayed22-eng/spin-lab#measure-your-own-video"
+              >Install steps</a
+            >
+          </div>
+        </div>
+      </dialog>
+
+      <section class="frame bench watch" aria-label="Analyzed video">
+        <div class="scene">
+          <canvas id="screen" aria-label="The clip with the arm, racket and ball marked"></canvas>
+        </div>
+        <div class="settings" id="tips" aria-label="Your swing, explained"></div>
+        <div class="transport">
+          <button class="round" id="play" aria-label="Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path /></svg>
+          </button>
+          <button class="chip" id="previous">Previous swing</button>
+          <button class="chip" id="next">Next swing</button>
+          <div class="line">
+            <i id="marks"></i
+            ><input id="seek" type="range" min="0" aria-label="Move through the clip" />
+          </div>
+          <button class="speed" id="rate" aria-label="Playback speed">1×</button>
+        </div>
+      </section>
+
+      <dl class="frame numbers figures">
+        <div>
+          <dt>Racket speed now</dt>
+          <dd id="speed"></dd>
+          <dd class="note">In this frame of the video.</dd>
+        </div>
+        <div>
+          <dt>Racket angle now</dt>
+          <dd id="angle"></dd>
+          <dd class="note">Closed leans forwards, open leans back.</dd>
+        </div>
+        <div>
+          <dt id="swing-name"></dt>
+          <dd id="moment"></dd>
+          <dd class="note" id="swing-note"></dd>
+        </div>
+        <div>
+          <dt>Speed at contact</dt>
+          <dd id="contact-speed"></dd>
+          <dd class="note" id="contact-note"></dd>
+        </div>
+        <div>
+          <dt>Angle at contact</dt>
+          <dd id="contact-angle"></dd>
+          <dd class="note" id="angle-note"></dd>
+        </div>
+        <div>
+          <dt>Estimated spin</dt>
+          <dd id="spin"></dd>
+          <dd class="note" id="spin-note"></dd>
+        </div>
+      </dl>
+
+      <div class="frame charts">
+        <section>
+          <h2>Racket speed</h2>
+          <p class="note">
+            In metres per second. The dashed lines are the moments of contact. Tap or click to jump
+            there.
+          </p>
+          <div id="chart-speed"></div>
+        </section>
+        <section>
+          <h2>Racket angle</h2>
+          <p class="note">
+            Above zero the racket is closed, below zero it is open. Gaps are frames that were too
+            blurry.
+          </p>
+          <div id="chart-racket_angle"></div>
+        </section>
+        <section>
+          <h2>Racket turning</h2>
+          <p class="note">
+            How fast the wrist and arm turn the racket, in rad/s. A tall peak at contact is a good
+            snap.
+          </p>
+          <div id="chart-rotation"></div>
+        </section>
+      </div>
+      <div class="actions">
+        <a class="button" id="try">Try this swing in the simulator</a
+        ><a class="button dark" id="compare">Compare two swings</a
+        ><a class="button dark" id="sheet-link" download>Download every measurement</a>
+      </div>
+      <p class="note credit" id="quality"></p>
+    </main>
+  </body>
+</html>

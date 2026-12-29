@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compare, Spin Lab</title>
+    <link rel="icon" href="pictures/logo.svg" />
+    <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/tool_pages.css" />
+    <script type="module" src="scripts/compare_page.js"></script>
+    <meta
+      name="description"
+      content="See how a table tennis swing makes the ball spin: a 3D simulator, real swings measured from video, and the physics behind them."
+    />
+    <meta property="og:title" content="Spin Lab" />
+    <meta property="og:description" content="See how a table tennis swing makes the ball spin." />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://spin-lab-table-tennis.pages.dev/pictures/share.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
+  </head>
+  <body>
+    <main class="tool" id="main">
+      <div class="top">
+        <div>
+          <h1>Compare</h1>
+          <p>
+            Two swings, lined up at the moment they meet the ball. They can come from different
+            videos.
+          </p>
+        </div>
+        <a class="button dark" href="analyzer.html">Open the analyzer</a>
+      </div>
+
+      <section class="frame bench duel" aria-label="Two swings side by side">
+        <div class="half a">
+          <label class="pick"
+            ><i></i><span class="visually-hidden">First swing</span
+            ><select id="pick-a"></select></label
+          ><canvas id="screen-a" aria-label="First swing"></canvas>
+        </div>
+        <div class="half b">
+          <label class="pick"
+            ><i></i><span class="visually-hidden">Second swing</span
+            ><select id="pick-b"></select></label
+          ><canvas id="screen-b" aria-label="Second swing"></canvas>
+        </div>
+        <div class="transport">
+          <button class="round" id="play" aria-label="Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path /></svg>
+          </button>
+          <input id="time" type="range" step="0.001" aria-label="Moment, measured from contact" />
+          <p class="note" id="clock"></p>
+          <button class="chip" id="contact">Go to contact</button>
+          <button class="speed" id="rate" aria-label="Playback speed"></button>
+        </div>
+      </section>
+
+      <section class="frame verdict-row">
+        <h2 id="verdict"></h2>
+        <p class="note" id="care"></p>
+      </section>
+
+      <div class="frame table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">At contact</th>
+              <th scope="col" class="a"><i></i>First</th>
+              <th scope="col" class="b"><i></i>Second</th>
+              <th scope="col">What changed</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <div class="frame charts">
+        <section>
+          <h2>Path of the racket</h2>
+          <p class="note">
+            Seen from the side, hitting to the right. Both meet the ball at the white dot.
+          </p>
+          <div id="path"></div>
+        </section>
+        <section>
+          <h2>Racket speed</h2>
+          <p class="note">The dashed line is contact. A good swing peaks right on it.</p>
+          <div id="chart-speed"></div>
+        </section>
+        <section>
+          <h2>Racket angle</h2>
+          <p class="note">Above zero the racket is closed. Gaps are frames that were too blurry.</p>
+          <div id="chart-racket_angle"></div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

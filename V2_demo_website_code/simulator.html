@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulator, Spin Lab</title>
+    <link rel="icon" href="pictures/logo.svg" />
+    <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/tool_pages.css" />
+    <script type="importmap">
+      {
+        "imports": { "three": "./three_js/three.module.js", "three/addons/": "./three_js/addons/" }
+      }
+    </script>
+    <script type="module" src="scripts/simulator_page.js"></script>
+    <meta
+      name="description"
+      content="See how a table tennis swing makes the ball spin: a 3D simulator, real swings measured from video, and the physics behind them."
+    />
+    <meta property="og:title" content="Spin Lab" />
+    <meta property="og:description" content="See how a table tennis swing makes the ball spin." />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://spin-lab-table-tennis.pages.dev/pictures/share.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
+  </head>
+  <body>
+    <main class="tool" id="main">
+      <div class="top">
+        <div>
+          <h1>Simulator</h1>
+          <p>Pick a shot, change the swing and watch what the ball does.</p>
+        </div>
+        <div class="choices" id="presets" role="group" aria-label="Start from a shot"></div>
+      </div>
+
+      <section class="frame bench" aria-label="Swing simulator">
+        <div class="scene">
+          <canvas
+            id="view"
+            aria-label="3D view of the racket hitting the ball over the table. Drag to turn, scroll to zoom."
+          ></canvas>
+          <p class="verdict" aria-live="polite">
+            <strong id="verdict"></strong><span id="reason"></span>
+          </p>
+          <div class="views" role="group" aria-label="Camera">
+            <button class="chip" data-view="side">Side</button>
+            <button class="chip" data-view="close">Close up</button>
+            <button class="chip" data-view="player">Player</button>
+            <button class="chip" data-view="above">Above</button>
+            <button class="round" id="refocus" aria-label="Refocus the view" title="Refocus">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"
+                />
+                <circle cx="12" cy="12" r="2.5" />
+              </svg>
+            </button>
+          </div>
+          <p class="hint">Drag to turn, scroll or pinch to zoom</p>
+        </div>
+        <form class="settings" aria-label="Swing settings"></form>
+        <div class="transport">
+          <button class="round" id="play" aria-label="Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path /></svg>
+          </button>
+          <input id="time" type="range" aria-label="Moment of the shot" />
+          <p class="note" id="clock"></p>
+          <button class="speed" id="rate" aria-label="Playback speed"></button>
+          <button class="chip" id="forces" aria-pressed="false">Show forces</button>
+        </div>
+      </section>
+
+      <dl class="frame numbers figures">
+        <div>
+          <dt>Spin</dt>
+          <dd id="spin"></dd>
+          <dd class="note" id="spin-note"></dd>
+        </div>
+        <div>
+          <dt>Ball speed</dt>
+          <dd id="ball-speed"></dd>
+          <dd class="note">How fast the ball leaves the racket.</dd>
+        </div>
+        <div>
+          <dt>Racket speed</dt>
+          <dd id="racket-speed"></dd>
+          <dd class="note">Your hand and your wrist added together.</dd>
+        </div>
+        <div>
+          <dt>Wrist power</dt>
+          <dd id="power"></dd>
+          <dd class="note">How quickly the wrist adds energy at contact.</dd>
+        </div>
+        <div>
+          <dt>Height over the net</dt>
+          <dd id="clearance"></dd>
+          <dd class="note">The gap between the ball and the net.</dd>
+        </div>
+        <div>
+          <dt>Landing spot</dt>
+          <dd id="landing"></dd>
+          <dd class="note">Along the 2.74 m table. The net is at 1.37 m.</dd>
+        </div>
+      </dl>
+
+      <div class="frame charts">
+        <section>
+          <h2>What if I tilt the racket?</h2>
+          <p class="note">
+            Spin at every racket angle, with the rest of your swing kept the same. Drag along a line
+            to try a value.
+          </p>
+          <div id="chart-racket_angle"></div>
+        </section>
+        <section>
+          <h2>What if I brush more?</h2>
+          <p class="note">
+            Spin at every brush angle. In the middle the hit is flat, so the ball hardly turns.
+          </p>
+          <div id="chart-contact_angle"></div>
+        </section>
+        <section>
+          <h2>What if the rubber grips more?</h2>
+          <p class="note">
+            Spin rises with grip until the ball stops slipping. After that, extra grip changes
+            nothing.
+          </p>
+          <div id="chart-friction"></div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

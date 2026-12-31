@@ -34,7 +34,7 @@ document.body.insertAdjacentHTML(
 document.body.insertAdjacentHTML(
   "beforeend",
   `
-<footer><div class="wide">${brand}<p>For education only. The numbers are estimates, so please don’t rely on them for anything else.</p><a href="#top">Back to the top</a></div></footer>`,
+<footer><div class="wide">${brand}<p>Made by Ehaab Sayed<br>For education only. The numbers are estimates, so please don’t rely on them for anything else.</p><a href="#top">Back to the top</a></div></footer>`,
 );
 if (!home) document.body.id = "top";
 
